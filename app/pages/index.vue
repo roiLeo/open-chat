@@ -51,24 +51,15 @@ const quickChats = [
     </template>
 
     <template #body>
-      <UContainer class="flex-1 flex flex-col justify-center gap-4 sm:gap-6 py-8">
-        <h1 class="text-3xl sm:text-4xl text-highlighted font-bold">
-          How can I help you today?
-        </h1>
-
-        <UChatPrompt
-          v-model="input"
-          :status="loading ? 'streaming' : 'ready'"
-          class="[view-transition-name:chat-prompt]"
-          variant="subtle"
-          @submit="onSubmit"
-        >
-          <UChatPromptSubmit color="neutral" />
-
-          <template #footer>
-            <ModelSelect v-model="model" />
-          </template>
-        </UChatPrompt>
+      <UContainer class="flex-1 flex flex-col justify-end gap-4 sm:gap-6 py-12 sm:py-16">
+        <div>
+          <h1 class="text-3xl sm:text-4xl text-highlighted font-bold">
+            Hello there!
+          </h1>
+          <div class="text-xl sm:text-2xl text-muted">
+            How can I help you today?
+          </div>
+        </div>
 
         <div class="flex flex-wrap gap-2">
           <UButton
@@ -83,6 +74,19 @@ const quickChats = [
             @click="createChat(quickChat.label)"
           />
         </div>
+        <UChatPrompt
+          v-model="input"
+          :rows="3"
+          :status="loading ? 'streaming' : 'ready'"
+          class="[view-transition-name:chat-prompt]"
+          variant="subtle"
+          @submit="onSubmit"
+        >
+          <template #footer>
+            <ModelSelect v-model="model" />
+            <UChatPromptSubmit color="neutral" variant="soft" class="rounded-full" />
+          </template>
+        </UChatPrompt>
       </UContainer>
     </template>
   </UDashboardPanel>
