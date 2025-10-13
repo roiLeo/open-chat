@@ -1,53 +1,7 @@
-<script setup lang="ts">
-const input = ref('')
-const loading = ref(false)
-
-const { model } = useModels()
-
-async function createChat(prompt: string) {
-  input.value = prompt
-  loading.value = true
-  const chat = await $fetch('/api/chats', {
-    method: 'POST',
-    body: { input: prompt }
-  })
-
-  refreshNuxtData('chats')
-  navigateTo(`/chat/${chat?.id}`)
-}
-
-function onSubmit() {
-  createChat(input.value)
-}
-
-const quickChats = [
-  {
-    label: 'Why use Nuxt UI?',
-    icon: 'i-logos-nuxt-icon'
-  },
-  {
-    label: 'Help me create a Vue composable',
-    icon: 'i-logos-vue'
-  },
-  {
-    label: 'Tell me more about UnJS',
-    icon: 'i-logos-unjs'
-  },
-  {
-    label: 'Why should I consider VueUse?',
-    icon: 'i-logos-vueuse'
-  },
-  {
-    label: 'Tailwind CSS best practices',
-    icon: 'i-logos-tailwindcss-icon'
-  }
-]
-</script>
-
 <template>
   <UDashboardPanel id="home" :ui="{ body: 'p-0 sm:p-0' }">
     <template #header>
-      <DashboardNavbar />
+      <DashboardNavbar :collapsed="collapsed" />
     </template>
 
     <template #body>
@@ -83,11 +37,51 @@ const quickChats = [
           @submit="onSubmit"
         >
           <template #footer>
-            <ModelSelect v-model="model" />
-            <UChatPromptSubmit color="neutral" variant="soft" class="rounded-full" />
+            <div class="flex items-center justify-between w-full">
+              <div>
+                <UFileUpload variant="button" color="neutral" icon="i-lucide-paperclip" />
+              </div>
+              <div class="flex items-center gap-2">
+                <ModelSelect v-model="model" />
+                <UChatPromptSubmit color="neutral" variant="subtle" />
+              </div>
+            </div>
           </template>
         </UChatPrompt>
       </UContainer>
     </template>
   </UDashboardPanel>
 </template>
+
+<script setup lang="ts">
+const { model } = useModels()
+
+const input = ref('')
+const loading = ref(false)
+
+const collapsed = computed(() => Boolean(useAttrs().collapsed))
+
+async function createChat(prompt: string) {
+  input.value = prompt
+  loading.value = true
+  const chat = await $fetch('/api/chats', {
+    method: 'POST',
+    body: { input: prompt }
+  })
+
+  refreshNuxtData('chats')
+  navigateTo(`/chat/${chat?.id}`)
+}
+
+function onSubmit() {
+  createChat(input.value)
+}
+
+const quickChats = [
+  { label: 'What\'s a simple recipe I can make with chicken, rice, and whatever vegetables?' },
+  { label: 'Can you explain quantum entanglement like I\'m 12?' },
+  { label: 'Help me write a polite email declining a meeting' },
+  { label: 'What are some good book recommendations?' },
+  { label: 'What\'s the difference between affect and effect?' }
+]
+</script>

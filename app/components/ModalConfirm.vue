@@ -1,12 +1,3 @@
-<script setup lang="ts">
-defineProps<{
-  title: string
-  description: string
-}>()
-
-const emit = defineEmits<{ close: [boolean] }>()
-</script>
-
 <template>
   <UModal
     :title="title"
@@ -28,3 +19,12 @@ const emit = defineEmits<{ close: [boolean] }>()
     </template>
   </UModal>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  title: string
+  description: string
+}>()
+
+const emit = defineEmits<{ close: [boolean] }>()
+</script>

@@ -1,3 +1,91 @@
+<template>
+  <UDashboardGroup>
+    <UDashboardSidebar
+      id="default"
+      v-model:collapsed="open"
+      collapsible
+      class="bg-elevated/50"
+    >
+      <template #header="{ collapsed }">
+        <NuxtLink to="/" class="flex items-center gap-0.5">
+          <span v-if="!collapsed" class="text-sm font-bold text-highlighted">Open-Chat</span>
+          <UDashboardSidebarCollapse v-else variant="subtle" />
+        </NuxtLink>
+
+        <div v-if="!collapsed" class="flex items-center gap-1.5 ms-auto">
+          <UDashboardSearchButton collapsed />
+        </div>
+      </template>
+
+      <template #default="{ collapsed }">
+        <div class="flex flex-col gap-1.5">
+          <UButton
+            v-bind="collapsed ? { icon: 'i-lucide-plus' } : { label: 'New chat' }"
+            variant="soft"
+            block
+            to="/"
+            @click="open = false"
+          />
+
+          <template v-if="collapsed">
+            <UDashboardSearchButton collapsed />
+            <UDashboardSidebarCollapse />
+          </template>
+        </div>
+
+        <UNavigationMenu
+          v-if="!collapsed"
+          :items="items"
+          :collapsed="collapsed"
+          orientation="vertical"
+          :ui="{ link: 'overflow-hidden' }"
+        >
+          <template #chat-trailing="{ item }">
+            <div class="flex -mr-1.25 translate-x-full group-hover:translate-x-0 transition-transform">
+              <UButton
+                icon="i-lucide-x"
+                color="neutral"
+                variant="ghost"
+                size="xs"
+                class="text-muted hover:text-primary hover:bg-accented/50 focus-visible:bg-accented/50 p-0.5"
+                tabindex="-1"
+                @click.stop.prevent="deleteChat((item as any).id)"
+              />
+            </div>
+          </template>
+        </UNavigationMenu>
+      </template>
+
+      <template #footer="{ collapsed }">
+        <UserMenu v-if="loggedIn" :collapsed="collapsed" />
+        <UButton
+          v-else
+          :label="collapsed ? '' : 'Login with GitHub'"
+          icon="i-simple-icons-github"
+          color="neutral"
+          variant="ghost"
+          class="w-full"
+          @click="openInPopup('/auth/github')"
+        />
+      </template>
+    </UDashboardSidebar>
+
+    <UDashboardSearch
+      placeholder="Search chats..."
+      :groups="[{
+        id: 'links',
+        items: [{
+          label: 'New chat',
+          to: '/',
+          icon: 'i-lucide-square-pen'
+        }]
+      }, ...groups]"
+    />
+
+    <slot :collapsed="open" />
+  </UDashboardGroup>
+</template>
+
 <script setup lang="ts">
 import { LazyModalConfirm } from '#components'
 
@@ -82,90 +170,3 @@ defineShortcuts({
   }
 })
 </script>
-
-<template>
-  <UDashboardGroup>
-    <UDashboardSidebar
-      id="default"
-      v-model:open="open"
-      collapsible
-      class="bg-elevated/50"
-    >
-      <template #header="{ collapsed }">
-        <NuxtLink to="/" class="flex items-center gap-0.5">
-          <span v-if="!collapsed" class="text-sm font-bold text-highlighted">Open-Chat</span>
-        </NuxtLink>
-
-        <div v-if="!collapsed" class="flex items-center gap-1.5 ms-auto">
-          <UDashboardSearchButton collapsed />
-        </div>
-      </template>
-
-      <template #default="{ collapsed }">
-        <div class="flex flex-col gap-1.5">
-          <UButton
-            v-bind="collapsed ? { icon: 'i-lucide-plus' } : { label: 'New chat' }"
-            variant="soft"
-            block
-            to="/"
-            @click="open = false"
-          />
-
-          <template v-if="collapsed">
-            <UDashboardSearchButton collapsed />
-            <UDashboardSidebarCollapse />
-          </template>
-        </div>
-
-        <UNavigationMenu
-          v-if="!collapsed"
-          :items="items"
-          :collapsed="collapsed"
-          orientation="vertical"
-          :ui="{ link: 'overflow-hidden' }"
-        >
-          <template #chat-trailing="{ item }">
-            <div class="flex -mr-1.25 translate-x-full group-hover:translate-x-0 transition-transform">
-              <UButton
-                icon="i-lucide-x"
-                color="neutral"
-                variant="ghost"
-                size="xs"
-                class="text-muted hover:text-primary hover:bg-accented/50 focus-visible:bg-accented/50 p-0.5"
-                tabindex="-1"
-                @click.stop.prevent="deleteChat((item as any).id)"
-              />
-            </div>
-          </template>
-        </UNavigationMenu>
-      </template>
-
-      <template #footer="{ collapsed }">
-        <UserMenu v-if="loggedIn" :collapsed="collapsed" />
-        <UButton
-          v-else
-          :label="collapsed ? '' : 'Login with GitHub'"
-          icon="i-simple-icons-github"
-          color="neutral"
-          variant="ghost"
-          class="w-full"
-          @click="openInPopup('/auth/github')"
-        />
-      </template>
-    </UDashboardSidebar>
-
-    <UDashboardSearch
-      placeholder="Search chats..."
-      :groups="[{
-        id: 'links',
-        items: [{
-          label: 'New chat',
-          to: '/',
-          icon: 'i-lucide-square-pen'
-        }]
-      }, ...groups]"
-    />
-
-    <slot />
-  </UDashboardGroup>
-</template>

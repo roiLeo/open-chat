@@ -1,17 +1,29 @@
+<template>
+  <ProsePre v-bind="props">
+    <ShikiCachedRenderer
+      :key="key"
+      :highlighter="highlighter"
+      :code="trimmedCode"
+      :lang="lang"
+      :theme="colorMode.value === 'dark' ? 'material-theme-palenight' : 'material-theme-lighter'"
+    />
+  </ProsePre>
+</template>
+
 <script setup lang="ts">
 import { ShikiCachedRenderer } from 'shiki-stream/vue'
 
-const colorMode = useColorMode()
-const highlighter = await useHighlighter()
 const props = defineProps<{
   code: string
   language: string
   class?: string
   meta?: string
 }>()
-const trimmedCode = computed(() => {
-  return props.code.trim().replace(/`+$/, '')
-})
+
+const colorMode = useColorMode()
+const highlighter = await useHighlighter()
+
+const trimmedCode = computed(() => props.code.trim().replace(/`+$/, ''))
 const lang = computed(() => {
   switch (props.language) {
     case 'vue':
@@ -26,19 +38,5 @@ const lang = computed(() => {
       return props.language
   }
 })
-const key = computed(() => {
-  return `${lang.value}-${colorMode.value}`
-})
+const key = computed(() => `${lang.value}-${colorMode.value}`)
 </script>
-
-<template>
-  <ProsePre v-bind="props">
-    <ShikiCachedRenderer
-      :key="key"
-      :highlighter="highlighter"
-      :code="trimmedCode"
-      :lang="lang"
-      :theme="colorMode.value === 'dark' ? 'material-theme-palenight' : 'material-theme-lighter'"
-    />
-  </ProsePre>
-</template>

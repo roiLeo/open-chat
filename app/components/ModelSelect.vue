@@ -1,13 +1,3 @@
-<script setup lang="ts">
-const { model, models } = useModels()
-
-const items = computed(() => models.map(model => ({
-  label: model,
-  value: model,
-  icon: `i-simple-icons-${model.split('/')[0]}`
-})))
-</script>
-
 <template>
   <USelectMenu
     v-model="model"
@@ -21,3 +11,13 @@ const items = computed(() => models.map(model => ({
     }"
   />
 </template>
+
+<script setup lang="ts">
+const { model, models } = useModels()
+
+const items = computed(() => models.map(model => ({
+  label: model,
+  value: model,
+  icon: `i-simple-icons-${model.split('/')[0]}`
+})))
+</script>

@@ -1,3 +1,13 @@
+<template>
+  <UApp :toaster="{ position: 'top-right' }">
+    <NuxtLoadingIndicator color="var(--ui-primary)" />
+
+    <NuxtLayout v-slot="{ collapsed }" name="default">
+      <NuxtPage :collapsed="collapsed" test="test" />
+    </NuxtLayout>
+  </UApp>
+</template>
+
 <script setup lang="ts">
 const colorMode = useColorMode()
 
@@ -30,13 +40,3 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 })
 </script>
-
-<template>
-  <UApp :toaster="{ position: 'top-right' }">
-    <NuxtLoadingIndicator color="var(--ui-primary)" />
-
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </UApp>
-</template>

@@ -4,15 +4,7 @@
     :ui="{ left: 'pointer-events-auto', right: 'pointer-events-auto' }"
   >
     <template #left>
-      <UDashboardSidebarCollapse variant="subtle" />
-      <UButton
-        icon="i-lucide-plus"
-        variant="subtle"
-        color="neutral"
-        block
-        to="/"
-        @click="open = false"
-      />
+      <UDashboardSidebarCollapse v-if="!collapsed" variant="subtle" />
     </template>
     <template #right>
       <UColorModeButton />
@@ -29,5 +21,7 @@
 </template>
 
 <script setup lang="ts">
-const open = ref(false)
+defineProps<{
+  collapsed?: boolean
+}>()
 </script>
